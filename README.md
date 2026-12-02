@@ -1,109 +1,83 @@
-# Analisis Sensitivitas dan Kesalahan Klasifikasi Tanda Retinopati Diabetik Menggunakan k-Nearest Neighbors dan Decision Tree
+# Perbandingan k-Nearest Neighbors dan Decision Tree untuk Klasifikasi Tanda Retinopati Diabetik
 
 **Mini Project Machine Learning Bioinformatika, Kelompok 7**
 
-Proyek ini menguji klasifikasi tanda retinopati diabetik dari fitur numerik hasil pengolahan citra fundus. Analisis memberi perhatian pada sensitivity/recall kelas positif dan false negative (FN). Hasil k-NN yang ditampilkan merupakan hasil sementara dari artefak yang tersedia. Notebook asli dari Elvin kini tersedia dengan output eksekusi tersimpan; notebook tersebut belum dijalankan ulang di repository ini.
+Proyek ini membandingkan k-Nearest Neighbors (k-NN) dan Decision Tree untuk mengklasifikasikan tanda retinopati diabetik berdasarkan fitur numerik hasil ekstraksi citra fundus retina. Fokus evaluasi diberikan pada sensitivity/recall kelas positif dan false negative (FN), selain accuracy, precision, F1-score, dan ROC-AUC.
 
-Repository ini dikelola dan disusun sebagai tempat terpusat untuk mengumpulkan, mendokumentasikan, dan menampilkan hasil proyek. Eksperimen dan materi yang dihimpun merupakan kerja kolaboratif anggota Kelompok 7 sesuai pembagian tugas masing-masing.
+> **Batasan:** Proyek ini merupakan eksperimen akademik pada dataset tabular, bukan alat diagnosis atau skrining klinis. Data yang digunakan adalah fitur hasil ekstraksi citra retina, bukan foto fundus mentah.
 
-> Proyek ini merupakan eksperimen akademik, bukan alat diagnosis klinis. Dataset berisi fitur hasil ekstraksi citra retina, bukan foto fundus mentah.
+Repository ini dikelola dan disusun oleh Fajar Dhuha Zafran sebagai tempat terpusat untuk menghimpun pekerjaan kolaboratif Kelompok 7. Eksperimen dan materi berasal dari kontribusi anggota sesuai pembagian tugas.
 
-## Gambaran proyek
+## Ringkasan hasil
 
-Retinopati diabetik dapat merusak pembuluh darah retina dan mengganggu penglihatan. Proposal proyek merencanakan penggunaan machine learning untuk mempelajari pola pada fitur retina dan membandingkan k-Nearest Neighbors (k-NN) dengan Decision Tree. Perhatian khusus diberikan pada kasus positif yang salah diklasifikasikan sebagai negatif, karena kesalahan tersebut tercatat sebagai FN.
+Pada hasil asli anggota, Decision Tree dengan 17 fitur memperoleh recall tertinggi (0,6393), F1-score 0,6812, dan 44 FN. Namun, prosedur tuning awal kedua algoritma berbeda. Setelah prosedur disamakan dengan Stratified 10-fold CV dan kriteria pemilihan F1, hasil kedua model menjadi lebih berdekatan. Karena eksperimen penyamaan prosedur dilakukan setelah hasil data uji diketahui, hasil tersebut diperlakukan sebagai analisis eksploratif, bukan estimasi final yang bebas bias.
 
-## Tujuan penelitian
+### Hasil asli anggota pada data uji
 
-- Mengembangkan model k-NN dan Decision Tree untuk klasifikasi tanda retinopati diabetik.
-- Membandingkan sensitivity/recall, FN, dan metrik evaluasi lain pada data uji.
-- Menganalisis kontribusi fitur dan dampak fitur pemeriksaan awal terhadap klasifikasi.
+Semua konfigurasi dievaluasi pada test set yang sama, berisi 230 observasi dengan 122 sampel positif.
+
+| Model | Fitur | Accuracy | Precision | Recall | Specificity | F1-score | ROC-AUC | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| k-NN | 19 | 0,6304 | 0,6832 | 0,5656 | 0,7037 | 0,6188 | 0,7050 | 32 | 53 |
+| Decision Tree | 19 | 0,6261 | 0,6607 | 0,6066 | 0,6481 | 0,6325 | 0,6785 | 38 | 48 |
+| k-NN | 17 | 0,5826 | 0,6354 | 0,5000 | 0,6759 | 0,5596 | 0,6781 | 35 | 61 |
+| Decision Tree | 17 | 0,6826 | 0,7290 | 0,6393 | 0,7315 | 0,6812 | 0,7329 | 29 | 44 |
+
+Pada 19 fitur, Decision Tree memiliki recall dan F1 lebih tinggi, sedangkan k-NN memiliki accuracy, precision, dan ROC-AUC lebih tinggi. Pada 17 fitur, Decision Tree memperoleh nilai lebih tinggi pada seluruh metrik di tabel. Hasil ini merupakan perbandingan deskriptif dari prosedur tuning masing-masing anggota, bukan bukti bahwa Decision Tree selalu lebih baik.
+
+### Perbandingan setelah prosedur tuning disamakan
+
+Kedua algoritma diulang menggunakan Stratified 10-fold CV dengan kriteria F1. Scaler k-NN di-fit ulang di dalam setiap fold. Hasil ini bersifat eksploratif karena prosedur penyamaan dilakukan setelah hasil test set sebelumnya diketahui.
+
+| Model | Fitur | Accuracy | Precision | Recall | Specificity | F1-score | ROC-AUC | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| k-NN | 19 | 0,6174 | 0,6700 | 0,5492 | 0,6944 | 0,6036 | 0,7031 | 33 | 55 |
+| Decision Tree | 19 | 0,6261 | 0,6837 | 0,5492 | 0,7130 | 0,6091 | 0,6850 | 31 | 55 |
+| k-NN | 17 | 0,5826 | 0,6354 | 0,5000 | 0,6759 | 0,5596 | 0,6781 | 35 | 61 |
+| Decision Tree | 17 | 0,6261 | 0,6915 | 0,5328 | 0,7315 | 0,6019 | 0,6862 | 29 | 57 |
+
+Pada 19 fitur, recall kedua model sama (0,5492). Pada 17 fitur, selisih recall juga lebih kecil dibanding hasil asli. Dengan prosedur yang disamakan, tidak terlihat keunggulan besar dan konsisten dari salah satu algoritma.
+
+### Ketidakpastian hasil
+
+Bootstrap 5.000 ulangan menunjukkan bahwa interval 95% selisih recall dan F1 pada hasil asli 17 fitur berada di atas nol. Namun, temuan ini perlu dibaca hati-hati karena pemilihan konfigurasi dilakukan setelah hasil test set diketahui dan tidak ada koreksi untuk pengujian berganda. Pada prosedur F1 yang disamakan, interval 95% selisih recall, F1, dan ROC-AUC mencakup nol.
+
+Uji McNemar pada laporan menguji perbedaan pola prediksi benar/salah yang berpasangan pada observasi yang sama. **P-value McNemar bukan pengujian langsung atas selisih recall, F1-score, atau ROC-AUC.** Nilai p yang sama pada beberapa metrik dalam tabel berasal dari satu perbandingan pasangan prediksi, bukan pengujian terpisah untuk setiap metrik.
 
 ## Dataset
 
-Dataset **Diabetic Retinopathy Debrecen** diperoleh dari [UCI Machine Learning Repository, ID 329](https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen), DOI [10.24432/C5XP4P](https://doi.org/10.24432/C5XP4P). Dataset awal berisi 1.151 observasi, 19 fitur prediktor, dan satu target biner.
+Dataset **Diabetic Retinopathy Debrecen** diperoleh dari [UCI Machine Learning Repository, ID 329](https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen), DOI [10.24432/C5XP4P](https://doi.org/10.24432/C5XP4P).
 
-| Komponen | Keterangan |
-|---|---|
-| Kelas 0 | Tidak ada tanda retinopati diabetik |
-| Kelas 1 | Ada tanda retinopati diabetik |
-| Kelompok fitur | Kualitas citra, pre-screening, enam fitur microaneurysms, delapan fitur exudates, jarak makula ke diskus optik, diameter diskus optik, keluaran AM/FM |
+- Data awal: 1.151 observasi, 19 fitur prediktor, dan satu target biner.
+- Kelas 0: tidak ada tanda retinopati diabetik.
+- Kelas 1: ada tanda retinopati diabetik.
+- Tidak ditemukan missing values; terdapat lima baris duplikat identik.
+- Setelah lima duplikat dihapus, tersisa 1.146 observasi.
 
-Dataset mentah tidak disertakan. Cara memperoleh data dijelaskan di [data/README.md](data/README.md). Notebook EDA mengambil data melalui ucimlrepo menggunakan ID UCI 329.
+Fitur mencakup kualitas citra, pre-screening, microaneurysms, exudates, jarak makula ke diskus optik, diameter diskus optik, dan klasifikasi AM/FM.
 
-## Alur pengerjaan dan progres
+## EDA dan preprocessing
 
-| Tahap | Penanggung jawab | Progres dan berkas |
-|---|---|---|
-| Exploratory Data Analysis (EDA) | Fajar Dhuha Zafran | Tersedia, termasuk notebook asli dengan output. [Buka notebook](notebooks/eda/Analisis_EDA_Diabetic_Retinopathy_Kelompok_7.ipynb) |
-| Dataset dan preprocessing | Isnaini Tiana Hayu | Tersedia dalam pipeline EDA dan preprocessing, termasuk audit, split, dan scaling. [Buka notebook](notebooks/preprocessing/Pipeline_EDA_dan_Preprocessing_Diabetic_Retinopathy_Kelompok_7.ipynb) |
-| k-NN | Elvin Ramadhani | Notebook asli dengan output tersimpan dan artefak evaluasi tersedia. [Buka notebook asli](notebooks/knn/uji_k_NN_kel7.ipynb). [Lihat salinan konversi sebelumnya](notebooks/knn/uji_k_NN_konversi_gemini.ipynb). |
-| Decision Tree | Abid Ra'fad Aziz | Notebook hasil run beserta output dan artefak evaluasi tersedia. [Buka notebook](notebooks/decision_tree/Decision_Tree_DR.ipynb). |
-| Perbandingan dan dokumentasi | Rakan Fawwaz Irawadi | Perbandingan final menunggu hasil Decision Tree. |
+Pembagian data dilakukan secara stratified 80:20 dengan `random_state=42`: 916 data latih (432 negatif, 484 positif) dan 230 data uji (108 negatif, 122 positif). StandardScaler untuk k-NN di-fit hanya pada data latih. Decision Tree menggunakan fitur pada skala aslinya.
 
-Urutan analisis mencakup EDA, audit dan preprocessing, pembagian data, scaling untuk k-NN, lalu eksperimen k-NN dan Decision Tree. Hasil kedua model sudah tersedia, tetapi analisis perbandingan final dari Rakan belum selesai.
+Dua skenario fitur dievaluasi:
+- **19 fitur:** seluruh fitur prediktor.
+- **17 fitur:** tanpa `quality` dan `pre_screening`.
 
-## Hasil EDA
+Temuan EDA terpilih:
+- Median `ma3` kelas positif adalah 39, dibanding 24 pada kelas negatif.
+- Median `exudate4` hampir sama: sekitar 4,37 pada kelas positif dan 4,58 pada kelas negatif.
+- `ma1` dan `ma2` berkorelasi tinggi (r sekitar 0,996).
+- `exudate3` dan `exudate4` identik pada data yang dianalisis.
 
-EDA mencatat 1.151 observasi dan 19 fitur. Tidak ditemukan missing values. Terdapat lima baris duplikat identik. Distribusi label awal adalah 540 kelas 0 dan 611 kelas 1. Kolom exudate3 dan exudate4 identik pada data yang dianalisis; korelasi ma1 dengan ma2 sekitar 0,996. Median ma3 kelas positif adalah 39, dibanding 24 pada kelas negatif. Median exudate4 kelas positif sedikit lebih rendah, 4,368 dibanding 4,576 pada kelas negatif, sehingga pola median tidak sama untuk semua fitur.
-
-### Distribusi kelas
-
-![Distribusi kelas pada dataset awal](hasil/eda/01_distribusi_kelas.png)
-
-Jumlah kelas 0 dan kelas 1 sebelum penghapusan duplikat adalah 540 dan 611.
-
-### Histogram fitur terpilih
-
-![Histogram fitur retina](hasil/eda/02_histogram_fitur.png)
-
-Histogram memperlihatkan sebaran empat fitur yang dipilih dari kelompok microaneurysms, exudates, serta ukuran anatomi retina. Sebagian fitur divisualisasikan dengan transformasi log untuk menampilkan sebaran yang menceng.
-
-### Boxplot fitur per kelas
-
-![Boxplot fitur terpilih berdasarkan label](hasil/eda/03_boxplot_fitur_per_kelas.png)
-
-Boxplot membandingkan sebaran empat fitur terpilih menurut label. Median ma3 kelas positif lebih tinggi, sedangkan median exudate4 sedikit lebih rendah. Visualisasi ini bersifat deskriptif dan tidak menunjukkan hubungan sebab-akibat.
-
-### Matriks korelasi
-
-![Matriks korelasi Pearson antarfitur](hasil/eda/04_matriks_korelasi.png)
-
-Matriks menampilkan korelasi Pearson antarfitur. Pasangan exudate3 dan exudate4 berkorelasi 1,000; nilai CSV menunjukkan kedua kolom identik pada dataset ini. Fitur ma1 dan ma2 berkorelasi sekitar 0,996.
-
-## Preprocessing
-
-Audit preprocessing mencatat 1.151 baris awal, tanpa NaN atau Inf, dan lima baris duplikat identik yang dihapus sebelum pembagian data. Dataset bersih berisi 1.146 observasi. Pembagian dilakukan secara stratified dengan rasio 80:20 dan random_state=42: 916 data latih dan 230 data uji. CSV split menunjukkan proporsi kelas sebanding pada kedua partisi.
-
-StandardScaler di-fit pada data latih untuk mencegah statistik data uji masuk ke proses fit. Dua skenario disiapkan:
-
-- **19 fitur:** semua fitur prediktor.
-- **17 fitur:** tanpa quality dan pre_screening.
-
-### Distribusi kelas pada split
-
-![Distribusi kelas pada data latih dan uji](hasil/preprocessing/01_distribusi_split_stratified.png)
-
-Grafik membandingkan komposisi kelas pada dataset bersih, data latih, dan data uji. Jumlah aktual setiap kelas tersedia pada [ringkasan stratified split](hasil/preprocessing/03_ringkasan_stratified_split.csv).
-
-### Perbandingan scaling
-
-![Perbandingan skala fitur sebelum dan sesudah StandardScaler](hasil/preprocessing/02_perbandingan_scaling_fitur.png)
-
-Visualisasi membandingkan skala fitur sebelum dan sesudah standardisasi. Verifikasi numerik untuk data latih dan uji tersedia di [CSV verifikasi StandardScaler](hasil/preprocessing/04_verifikasi_standard_scaler.csv).
+Temuan tersebut bersifat deskriptif dan tidak menunjukkan hubungan sebab-akibat.
 
 ## Eksperimen k-NN
 
-Notebook yang tersedia menggunakan KNeighborsClassifier dengan Euclidean distance dan uniform weights. Tuning dilakukan pada data latih menggunakan StratifiedKFold 10-fold dengan pengacakan dan random_state=42. Kandidat k adalah bilangan ganjil dari 1 sampai 35.
-
-Pada notebook asli Elvin, k dipilih berdasarkan F1 CV tertinggi, dengan recall lalu ROC-AUC sebagai pemecah seri. Aturan tersebut menghasilkan k=21 untuk 19 fitur dan k=17 untuk 17 fitur dalam CSV tuning. Recall CV tertinggi sendiri terjadi pada k=1 dan k=3. Notebook asli memuat output dari eksekusi sebelumnya; output metrik dan konfigurasi cocok dengan artefak CSV. Notebook tidak dijalankan ulang saat diperiksa, sehingga hasil ini belum direproduksi secara independen di repository.
-
-## Hasil evaluasi k-NN
-
-Tabel berikut dicocokkan dengan hasil/knn/evaluasi_uji_knn.csv. Evaluasi memakai 230 observasi pada test set, termasuk 122 sampel positif.
+Notebook k-NN menggunakan Euclidean distance, uniform weights, kandidat k ganjil 1 sampai 35, dan Stratified 10-fold CV pada data latih. Pada notebook asli Elvin, pemilihan k menggunakan F1 tertinggi. Hasilnya k=21 untuk 19 fitur dan k=17 untuk 17 fitur.
 
 | Metrik | 19 fitur | 17 fitur |
 |---|---:|---:|
-| k terpilih | 21 | 17 |
 | Accuracy | 63,04% | 58,26% |
 | Precision | 68,32% | 63,54% |
 | Recall / sensitivity | 56,56% | 50,00% |
@@ -113,87 +87,41 @@ Tabel berikut dicocokkan dengan hasil/knn/evaluasi_uji_knn.csv. Evaluasi memakai
 | TN | 76 | 73 |
 | FP | 32 | 35 |
 | FN | 53 | 61 |
-| FNR | 43,44% | 50,00% |
 
-Pada skenario 19 fitur, 69 dari 122 sampel positif terdeteksi dan 53 menjadi FN. Pada skenario 17 fitur, 61 terdeteksi dan 61 menjadi FN. Dengan demikian, sensitivity/recall masing-masing 56,56% dan 50,00%. Accuracy saja tidak cukup untuk menggambarkan jumlah kasus positif yang terlewat; recall, FN, dan FNR perlu dibaca bersama. Hasil ini masih sementara dan tidak dapat ditafsirkan sebagai kinerja klinis.
-
-### Kurva cross-validation
-
-![Skor cross-validation k-NN untuk kandidat k](hasil/knn/01_kurva_cv_knn.png)
-
-Grafik menunjukkan skor accuracy, recall, dan F1 pada kandidat k di kedua skenario. Garis vertikal menandai k terpilih menurut F1 CV pada notebook asli.
-
-### Confusion matrix
-
-![Confusion matrix k-NN pada test set](hasil/knn/02_confusion_matrix_knn.png)
-
-Confusion matrix memperlihatkan TP, TN, FP, dan FN pada test set untuk skenario 19 dan 17 fitur. Nilai FN pada kedua skenario juga tercantum dalam tabel evaluasi di atas.
-
-### Kurva ROC
-
-![Kurva ROC k-NN pada test set](hasil/knn/03_kurva_roc_knn.png)
-
-Kurva membandingkan true positive rate dan false positive rate pada berbagai ambang skor, dengan ROC-AUC 0,7050 untuk 19 fitur dan 0,6781 untuk 17 fitur.
+Pada skenario 19 fitur, 53 dari 122 sampel positif tidak terdeteksi. Pada skenario 17 fitur, terdapat 61 FN. Notebook asli memuat output eksekusi tersimpan dan artefak evaluasi yang cocok; notebook belum dijalankan ulang secara independen saat integrasi repository.
 
 ## Eksperimen Decision Tree
 
-Notebook utama [Decision_Tree_DR.ipynb](notebooks/decision_tree/Decision_Tree_DR.ipynb) berasal dari Abid dan memuat output tersimpan untuk seluruh 10 sel kode, dengan execution count 1 sampai 10. Notebook tidak dijalankan ulang saat integrasi. Dataset train dan test masing-masing berisi 916 dan 230 observasi untuk kedua konfigurasi, dengan pembagian kelas yang cocok dengan artefak preprocessing.
+Decision Tree menggunakan fitur tanpa scaling. Tuning awal memakai GridSearchCV dengan Stratified 5-fold CV dan refit berdasarkan recall. Parameter yang dicari mencakup `max_depth`, `min_samples_leaf`, `min_samples_split`, dan `ccp_alpha`.
 
-Decision Tree menggunakan fitur unscaled. Skenario 19 fitur memakai seluruh prediktor; skenario 17 fitur menghilangkan quality dan pre_screening. Baseline menggunakan DecisionTreeClassifier dengan random_state=42. Tuning memakai StratifiedKFold 5-fold dan refit berdasarkan recall. Parameter yang dicari mencakup max_depth, min_samples_leaf, min_samples_split, dan ccp_alpha.
-
-### Hasil baseline dan tuned
-
-Angka pada tabel dicocokkan dengan CSV hasil_dt, output notebook, dan CSV parameter. Semua metrik dihitung pada test set 230 observasi.
-
-| Skenario | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC | FN |
+| Fitur | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC | FN |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 19 fitur | Baseline | 0,6000 | 0,6316 | 0,5902 | 0,6102 | 0,6006 | 50 |
-| 19 fitur | Tuned | 0,6261 | 0,6607 | 0,6066 | 0,6325 | 0,6785 | 48 |
-| 17 fitur | Baseline | 0,6435 | 0,6786 | 0,6230 | 0,6496 | 0,6448 | 46 |
-| 17 fitur | Tuned | 0,6826 | 0,7290 | 0,6393 | 0,6812 | 0,7329 | 44 |
+| 19 | Baseline | 0,6000 | 0,6316 | 0,5902 | 0,6102 | 0,6006 | 50 |
+| 19 | Tuned | 0,6261 | 0,6607 | 0,6066 | 0,6325 | 0,6785 | 48 |
+| 17 | Baseline | 0,6435 | 0,6786 | 0,6230 | 0,6496 | 0,6448 | 46 |
+| 17 | Tuned | 0,6826 | 0,7290 | 0,6393 | 0,6812 | 0,7329 | 44 |
 
-Pada hasil tuned, konfigurasi 17 fitur mencatat recall 0,6393 dan 44 FN dari 122 sampel positif; konfigurasi 19 fitur mencatat recall 0,6066 dan 48 FN. Baseline 17 fitur juga memiliki recall lebih tinggi dan FN lebih rendah daripada baseline 19 fitur. Ini ringkasan deskriptif dari hasil yang tersedia, bukan perbandingan final antarmodel.
+Pada model tuned, konfigurasi 17 fitur mencatat recall 0,6393 dan 44 FN. Fitur `ma1` memiliki Gini importance terbesar pada kedua konfigurasi. Feature importance menunjukkan kontribusi dalam model, bukan hubungan sebab-akibat.
 
-Parameter terbaik yang tersimpan:
+## Fitur pemeriksaan awal
 
-- **19 fitur:** max_depth=15, min_samples_leaf=5, min_samples_split=2, ccp_alpha=0.
-- **17 fitur:** max_depth=11, min_samples_leaf=5, min_samples_split=2, ccp_alpha=0.
+Dampak penghapusan `quality` dan `pre_screening` tidak konsisten. Pada hasil asli, penghapusan keduanya menurunkan recall k-NN (0,5656 menjadi 0,5000), tetapi menaikkan recall Decision Tree (0,6066 menjadi 0,6393). Pada prosedur F1 yang disamakan, recall kedua model justru menurun ketika kedua fitur dihapus. Karena itu, tidak dapat disimpulkan bahwa kedua fitur tersebut selalu membantu atau selalu merugikan klasifikasi.
 
-### Tuning dan pruning
+## Kesimpulan
 
-![Kurva tuning max_depth dan pruning ccp_alpha](hasil/decision_tree/tuning_pruning_curve.png)
+- Kedua algoritma masih melewatkan banyak sampel positif. Pada hasil asli, recall berada pada rentang 0,5000 sampai 0,6393.
+- Decision Tree 17 fitur memperoleh hasil terbaik pada tabel hasil asli, tetapi keunggulannya perlu ditafsirkan hati-hati karena prosedur tuning awal berbeda dan pemilihan konfigurasi dilakukan setelah hasil test set diketahui.
+- Setelah prosedur tuning disamakan, hasil k-NN dan Decision Tree lebih berdekatan. Belum ada dasar kuat untuk menyatakan satu algoritma unggul secara umum.
+- `ma1` merupakan fitur paling dominan pada Decision Tree. Dampak `quality` dan `pre_screening` tidak konsisten.
+- Model belum layak digunakan untuk skrining atau diagnosis klinis.
 
-Grafik merangkum perubahan recall cross-validation terhadap max_depth dan ccp_alpha pada kedua konfigurasi. Parameter akhir dipilih melalui pencarian grid di data latih.
+## Keterbatasan dan saran
 
-### Confusion matrix
-
-![Confusion matrix Decision Tree baseline dan tuned](hasil/decision_tree/confusion_matrix.png)
-
-Matriks menampilkan perbandingan baseline dan tuned untuk konfigurasi 19 dan 17 fitur. Pada model tuned, jumlah FN adalah 48 untuk 19 fitur dan 44 untuk 17 fitur.
-
-### Feature importance
-
-![Feature importance Decision Tree untuk 19 dan 17 fitur](hasil/decision_tree/feature_importance.png)
-
-Grafik membandingkan Gini importance dan permutation importance berdasarkan recall. Untuk kedua konfigurasi, ma1 memiliki Gini importance terbesar pada tabel: 0,2249 untuk 19 fitur dan 0,2419 untuk 17 fitur. Permutation importance mengukur perubahan skor recall ketika nilai fitur diacak; nilai negatif tidak berarti kontribusi kausal.
-
-### Visualisasi pohon
-
-![Pohon Decision Tree dengan 19 fitur](hasil/decision_tree/tree_19fitur.png)
-
-Pohon tuned untuk konfigurasi 19 fitur dengan max_depth=15.
-
-![Pohon Decision Tree dengan 17 fitur](hasil/decision_tree/tree_17fitur.png)
-
-Pohon tuned untuk konfigurasi 17 fitur dengan max_depth=11.
-
-CSV evaluasi, best parameters, dan feature importance tersedia di [folder hasil Decision Tree](hasil/decision_tree/). Berkas model joblib juga disertakan sebagai artefak model hasil eksperimen.
-
-## Pembahasan sementara dan batasan
-
-Dalam hasil k-NN yang tersedia, skenario 19 fitur memiliki recall lebih tinggi dan FN lebih sedikit daripada skenario 17 fitur. Pada Decision Tree tuned, skenario 17 fitur mencatat recall lebih tinggi dan FN lebih sedikit daripada 19 fitur. Karena k-NN memilih k berdasarkan F1 dengan stratified 10-fold CV, sedangkan Decision Tree menggunakan stratified 5-fold CV dan refit recall, serta notebook k-NN belum dijalankan ulang, angka ini belum cukup untuk menyatakan model mana yang lebih baik secara final. Perbandingan perlu menyelaraskan prosedur evaluasi dan dibahas oleh tim.
-
-Data yang digunakan berupa fitur tabular dari citra fundus, bukan foto mentah. Ukuran dataset dan satu pembagian data uji membatasi generalisasi. Hasil tidak ditujukan untuk diagnosis atau keputusan klinis. Pengerjaan Decision Tree belum tersedia, sehingga perbandingan final kedua algoritma belum dapat dibuat.
+- Evaluasi menggunakan satu pembagian data uji berisi 230 observasi.
+- Pada eksperimen k-NN asli, scaler di-fit pada seluruh data latih sebelum cross-validation; pipeline dengan scaling di dalam setiap fold digunakan pada analisis penyamaan prosedur.
+- Sejumlah fitur memiliki korelasi tinggi.
+- Belum ada validasi eksternal atau validasi klinis.
+- Pekerjaan lanjutan dapat mempertimbangkan repeated/nested cross-validation, seleksi fitur atau PCA, penyesuaian threshold berdasarkan data latih, dan model ensemble. Saran ini merupakan pengembangan, bukan bagian dari hasil yang sudah diuji pada proyek ini.
 
 ## Struktur repository
 
@@ -206,10 +134,7 @@ notebooks/
   eda/
   preprocessing/
   knn/
-    uji_k_NN_kel7.ipynb
-    uji_k_NN_konversi_gemini.ipynb
   decision_tree/
-    Decision_Tree_DR.ipynb
 hasil/
   eda/
   preprocessing/
@@ -217,11 +142,12 @@ hasil/
   decision_tree/
 ```
 
-Folder notebooks/ menyimpan notebook analisis asli dan salinan konversi k-NN. Folder hasil/ berisi CSV, TXT, PDF, PNG, scaler, serta model joblib yang mendukung dokumentasi atau reproduksi. Folder data/ menjelaskan sumber dan cara memperoleh dataset. Proposal PDF tidak disertakan karena memuat NIM anggota. ZIP output Decision Tree diekstrak dan tidak dimasukkan.
+- `notebooks/` berisi notebook analisis anggota.
+- `hasil/` berisi CSV, TXT, PDF, PNG, scaler, dan model hasil eksperimen.
+- Dataset mentah tidak disertakan; cara memperolehnya dijelaskan di [data/README.md](data/README.md).
+- Proposal asli tidak disertakan karena memuat NIM anggota.
 
-## Instalasi dan penggunaan
-
-Clone repository, buat lingkungan virtual, pasang dependensi, lalu buka Jupyter:
+## Menjalankan proyek
 
 ```bash
 git clone https://github.com/FDZ3006/mini-projek-ml-bioinformatika-kelompok-7.git
@@ -232,14 +158,9 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Dataset mentah tidak disertakan. Ikuti petunjuk pada [data/README.md](data/README.md). Notebook EDA mengambil dataset UCI saat dijalankan dan memerlukan koneksi internet. Notebook k-NN mencari CSV preprocessing secara rekursif dari direktori kerja jika ZIP input Colab tidak tersedia. Buka Jupyter dari akar repository agar pencarian mencakup hasil/preprocessing/. Notebook Decision Tree dirancang untuk Google Colab dan meminta empat CSV train/test melalui mekanisme upload jika file tidak berada di direktori kerjanya. Notebook asli memuat output tersimpan, tetapi tidak dijalankan ulang dalam repository ini.
+Buka Jupyter dari direktori utama repository agar notebook dapat menemukan artefak pada folder `hasil/`. Beberapa notebook sebelumnya dirancang untuk Google Colab dan mungkin memerlukan penyesuaian path atau mekanisme pemuatan file saat dijalankan secara lokal.
 
-## Referensi
-
-- Antal, B. dan Hajdu, A. (2014). *An ensemble-based system for automatic screening of diabetic retinopathy*. Knowledge-Based Systems, 60, 20-27. [https://doi.org/10.1016/j.knosys.2013.12.023](https://doi.org/10.1016/j.knosys.2013.12.023)
-- UCI Machine Learning Repository. *Diabetic Retinopathy Debrecen*, dataset 329. [https://doi.org/10.24432/C5XP4P](https://doi.org/10.24432/C5XP4P)
-
-## Anggota kelompok
+## Anggota dan pembagian tugas
 
 | Anggota | Tanggung jawab |
 |---|---|
@@ -247,14 +168,13 @@ Dataset mentah tidak disertakan. Ikuti petunjuk pada [data/README.md](data/READM
 | Isnaini Tiana Hayu | Dataset dan preprocessing |
 | Elvin Ramadhani | k-NN |
 | Abid Ra'fad Aziz | Decision Tree |
-| Rakan Fawwaz Irawadi | Perbandingan model, kesimpulan, dan dokumentasi |
+| Rakan Fawwaz Irawadi | Perbandingan model dan dokumentasi |
 
-NIM tidak dicantumkan. Proposal asli yang memuat NIM disimpan lokal dan dikecualikan dari repository publik.
+## Referensi
 
-## Status pengerjaan
+- Antal, B. dan Hajdu, A. (2014). *An ensemble-based system for automatic screening of diabetic retinopathy*. Knowledge-Based Systems, 60, 20-27. [https://doi.org/10.1016/j.knosys.2013.12.023](https://doi.org/10.1016/j.knosys.2013.12.023)
+- UCI Machine Learning Repository. *Diabetic Retinopathy Debrecen*, dataset 329. [https://doi.org/10.24432/C5XP4P](https://doi.org/10.24432/C5XP4P)
 
-- **EDA:** tersedia beserta notebook dan hasil.
-- **Preprocessing:** tersedia beserta notebook dan hasil.
-- **k-NN:** notebook asli Elvin dengan output tersimpan dan artefak evaluasi tersedia; notebook belum dijalankan ulang di repository ini.
-- **Decision Tree:** notebook hasil run, output, evaluasi baseline/tuned, tuning, feature importance, dan visualisasi pohon tersedia.
-- **Perbandingan final:** belum selesai.
+## Status
+
+EDA, preprocessing, eksperimen k-NN, Decision Tree, dan perbandingan model telah dihimpun dalam repository. Laporan akhir kelompok menjadi dokumen utama untuk rincian metode, tabel, visualisasi, dan pembahasan.
