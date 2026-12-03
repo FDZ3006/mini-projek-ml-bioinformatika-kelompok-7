@@ -4,6 +4,8 @@
 
 Laporan akhir menggunakan judul ringkas: *Perbandingan k-Nearest Neighbors dan Decision Tree untuk Klasifikasi Tanda Retinopati Diabetik Berdasarkan Fitur Citra Retina*.
 
+**Dokumen proyek:** [Laporan akhir (PDF)](dokumentasi/laporan_akhir/Laporan_Kelompok_7_Retinopati_Diabetik.pdf) dan [notebook perbandingan Rakan](notebooks/perbandingan/Perbandingan_Model_Kelompok_7.ipynb).
+
 Proyek ini membandingkan k-Nearest Neighbors (k-NN) dan Decision Tree untuk mengklasifikasikan tanda retinopati diabetik berdasarkan fitur numerik hasil ekstraksi citra fundus retina. Fokus evaluasi diberikan pada sensitivity/recall kelas positif dan false negative (FN), selain accuracy, precision, F1-score, dan ROC-AUC.
 
 > **Batasan:** Proyek ini merupakan eksperimen akademik pada dataset tabular, bukan alat diagnosis atau skrining klinis. Data yang digunakan adalah fitur hasil ekstraksi citra retina, bukan foto fundus mentah.
