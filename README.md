@@ -1,6 +1,8 @@
-# Perbandingan k-Nearest Neighbors dan Decision Tree untuk Klasifikasi Tanda Retinopati Diabetik
+# Analisis Sensitivitas dan Kesalahan Klasifikasi Tanda Retinopati Diabetik Menggunakan k-Nearest Neighbors dan Decision Tree
 
 **Mini Project Machine Learning Bioinformatika, Kelompok 7**
+
+Laporan akhir menggunakan judul ringkas: *Perbandingan k-Nearest Neighbors dan Decision Tree untuk Klasifikasi Tanda Retinopati Diabetik Berdasarkan Fitur Citra Retina*.
 
 Proyek ini membandingkan k-Nearest Neighbors (k-NN) dan Decision Tree untuk mengklasifikasikan tanda retinopati diabetik berdasarkan fitur numerik hasil ekstraksi citra fundus retina. Fokus evaluasi diberikan pada sensitivity/recall kelas positif dan false negative (FN), selain accuracy, precision, F1-score, dan ROC-AUC.
 
@@ -37,6 +39,19 @@ Kedua algoritma diulang menggunakan Stratified 10-fold CV dengan kriteria F1. Sc
 | Decision Tree | 17 | 0,6261 | 0,6915 | 0,5328 | 0,7315 | 0,6019 | 0,6862 | 29 | 57 |
 
 Pada 19 fitur, recall kedua model sama (0,5492). Pada 17 fitur, selisih recall juga lebih kecil dibanding hasil asli. Dengan prosedur yang disamakan, tidak terlihat keunggulan besar dan konsisten dari salah satu algoritma.
+
+### Perbandingan dengan kriteria recall
+
+Notebook perbandingan Rakan juga menjalankan pencarian dengan kriteria recall sebagai analisis pembanding. Hasilnya tidak menggantikan analisis utama berkriteria F1.
+
+| Model | Fitur | Accuracy | Precision | Recall | Specificity | F1-score | ROC-AUC | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| k-NN | 19 | 0,5565 | 0,5962 | 0,5082 | 0,6111 | 0,5487 | 0,5597 | 42 | 60 |
+| Decision Tree | 19 | 0,6217 | 0,6842 | 0,5328 | 0,7222 | 0,5991 | 0,6842 | 30 | 57 |
+| k-NN | 17 | 0,5957 | 0,6408 | 0,5410 | 0,6574 | 0,5867 | 0,6368 | 37 | 56 |
+| Decision Tree | 17 | 0,6217 | 0,6923 | 0,5164 | 0,7407 | 0,5915 | 0,6847 | 28 | 59 |
+
+Pada kriteria recall, k-NN memilih k=1 untuk 19 fitur dan k=3 untuk 17 fitur. Arah perbedaan recall tidak konsisten pada kedua skenario fitur. Ini memperkuat alasan untuk tidak menarik kesimpulan bahwa satu algoritma selalu lebih unggul.
 
 ### Ketidakpastian hasil
 
@@ -177,4 +192,4 @@ Buka Jupyter dari direktori utama repository agar notebook dapat menemukan artef
 
 ## Status
 
-EDA, preprocessing, eksperimen k-NN, Decision Tree, dan perbandingan model telah dihimpun dalam repository. Laporan akhir kelompok menjadi dokumen utama untuk rincian metode, tabel, visualisasi, dan pembahasan.
+EDA, preprocessing, eksperimen k-NN, Decision Tree, dan perbandingan model telah dihimpun dalam repository. Notebook perbandingan Rakan mereproduksi hasil asli anggota, menjalankan analisis prosedur setara dengan kriteria F1 dan recall, serta menyajikan bootstrap dan McNemar. Laporan akhir kelompok menjadi dokumen utama untuk rincian metode, tabel, visualisasi, dan pembahasan.
