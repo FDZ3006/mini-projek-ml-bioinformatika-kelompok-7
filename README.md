@@ -162,13 +162,13 @@ Buka Jupyter dari direktori utama repository agar notebook dapat menemukan artef
 
 ## Anggota dan pembagian tugas
 
-| Anggota | Tanggung jawab |
-|---|---|
-| Fajar Dhuha Zafran | EDA dan analisis biologis |
-| Isnaini Tiana Hayu | Dataset dan preprocessing |
-| Elvin Ramadhani | k-NN |
-| Abid Ra'fad Aziz | Decision Tree |
-| Rakan Fawwaz Irawadi | Perbandingan model dan dokumentasi |
+| Anggota | NIM | Tanggung jawab |
+|---|---|---|
+| Fajar Dhuha Zafran | G0401241009 | EDA dan analisis biologis |
+| Isnaini Tiana Hayu | G0401241021 | Dataset dan preprocessing |
+| Elvin Ramadhani | G0401241052 | k-NN |
+| Abid Ra'fad Aziz | G0401241029 | Decision Tree |
+| Rakan Fawwaz Irawadi | G0401241032 | Perbandingan model dan dokumentasi |
 
 ## Referensi
 
